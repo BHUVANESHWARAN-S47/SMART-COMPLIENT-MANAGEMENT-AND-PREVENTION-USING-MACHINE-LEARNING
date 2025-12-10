@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Module - Smart Complaint Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <div class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white font-bold text-xl p-2 rounded-lg">
+                        <i class="fas fa-shield-alt"></i> SC
+                    </div>
+                    <h1 class="text-xl font-bold text-gray-800">Smart Complaint Portal</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2">
+                        <div class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-medium">
+                            <i class="fas fa-user mr-1"></i>
+                            <span id="userRole">Citizen</span>
+                        </div>
+                    </div>
+                    <button onclick="logout()" class="text-gray-600 hover:text-red-600 transition duration-300">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Welcome Section -->
+        <div class="mb-8">
+            <div class="bg-white rounded-2xl shadow-lg p-8 gradient-bg text-white">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-3xl font-bold mb-2">Welcome to User Portal</h1>
+                        <p class="text-blue-100">Your voice matters. Report issues, track progress, and make a difference in your community.</p>
+                    </div>
+                    <div class="hidden md:block">
+                        <i class="fas fa-users text-white text-6xl opacity-20"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-blue-500">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-medium">My Complaints</p>
+                        <p class="text-2xl font-bold text-gray-800 mt-1">12</p>
+                    </div>
+                    <div class="bg-blue-100 text-blue-600 p-3 rounded-full">
+                        <i class="fas fa-file-alt text-xl"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-green-500">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-medium">Resolved</p>
+                        <p class="text-2xl font-bold text-gray-800 mt-1">8</p>
+                    </div>
+                    <div class="bg-green-100 text-green-600 p-3 rounded-full">
+                        <i class="fas fa-check-circle text-xl"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-yellow-500">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-medium">In Progress</p>
+                        <p class="text-2xl font-bold text-gray-800 mt-1">3</p>
+                    </div>
+                    <div class="bg-yellow-100 text-yellow-600 p-3 rounded-full">
+                        <i class="fas fa-clock text-xl"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-purple-500">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-medium">Impact Score</p>
+                        <p class="text-2xl font-bold text-gray-800 mt-1">85</p>
+                    </div>
+                    <div class="bg-purple-100 text-purple-600 p-3 rounded-full">
+                        <i class="fas fa-star text-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Cards Section -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Quick Actions</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Raise Complaint Card -->
+                <div class="feature-card bg-white rounded-2xl shadow-lg p-6 cursor-pointer" onclick="navigateTo('user-submit.html')">
+                    <div class="bg-gradient-to-r from-red-500 to-pink-500 text-white p-4 rounded-xl mb-4 text-center">
+                        <i class="fas fa-exclamation-circle text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Raise Complaint</h3>
+                    <p class="text-gray-600 text-sm mb-4">Submit a new complaint about issues in your area. Get instant category prediction.</p>
+                    <div class="flex items-center text-blue-600 font-medium text-sm">
+                        <span>File a complaint</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+
+                <!-- View Status Card -->
+                <div class="feature-card bg-white rounded-2xl shadow-lg p-6 cursor-pointer" onclick="navigateTo('view-status.html')">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 text-white p-4 rounded-xl mb-4 text-center">
+                        <i class="fas fa-search text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">View Status</h3>
+                    <p class="text-gray-600 text-sm mb-4">Track your complaints and see real-time updates on resolution progress.</p>
+                    <div class="flex items-center text-blue-600 font-medium text-sm">
+                        <span>Track complaints</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+
+                <!-- Reports Card -->
+                <div class="feature-card bg-white rounded-2xl shadow-lg p-6 cursor-pointer" onclick="navigateTo('user-reports.html')">
+                    <div class="bg-gradient-to-r from-green-500 to-emerald-500 text-white p-4 rounded-xl mb-4 text-center">
+                        <i class="fas fa-chart-line text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Reports</h3>
+                    <p class="text-gray-600 text-sm mb-4">View detailed reports and analytics about your complaints and community issues.</p>
+                    <div class="flex items-center text-blue-600 font-medium text-sm">
+                        <span>View reports</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+
+                <!-- Become Volunteer Card -->
+                <div class="feature-card bg-white rounded-2xl shadow-lg p-6 cursor-pointer" onclick="navigateTo('volunteer.html')">
+                    <div class="bg-gradient-to-r from-purple-500 to-indigo-500 text-white p-4 rounded-xl mb-4 text-center">
+                        <i class="fas fa-hands-helping text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Become Volunteer</h3>
+                    <p class="text-gray-600 text-sm mb-4">Join our community volunteers and help resolve local issues faster.</p>
+                    <div class="flex items-center text-blue-600 font-medium text-sm">
+                        <span>Register now</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Complaints Section -->
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Recent Complaints</h2>
+                <button class="text-blue-600 hover:text-blue-700 font-medium text-sm">View All <i class="fas fa-arrow-right ml-1"></i></button>
+            </div>
+            <div class="space-y-4">
+                <!-- Complaint Item 1 -->
+                <div class="border border-gray-200 rounded-lg p-4 hover:border-blue-500 transition duration-300">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <span class="bg-green-100 text-green-700 text-xs font-medium px-2.5 py-0.5 rounded">Resolved</span>
+                                <span class="text-gray-500 text-sm">2 days ago</span>
+                            </div>
+                            <h3 class="font-semibold text-gray-800 mb-1">Broken Street Light</h3>
+                            <p class="text-gray-600 text-sm">Street light on Main Street has been broken for a week causing safety issues.</p>
+                            <div class="flex items-center space-x-4 mt-2 text-xs text-gray-500">
+                                <span><i class="fas fa-map-marker-alt mr-1"></i>Main Street, Zone A</span>
+                                <span><i class="fas fa-tag mr-1"></i>Infrastructure</span>
+                            </div>
+                        </div>
+                        <button class="text-blue-600 hover:text-blue-700 ml-4">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Complaint Item 2 -->
+                <div class="border border-gray-200 rounded-lg p-4 hover:border-blue-500 transition duration-300">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <span class="bg-yellow-100 text-yellow-700 text-xs font-medium px-2.5 py-0.5 rounded">In Progress</span>
+                                <span class="text-gray-500 text-sm">5 days ago</span>
+                            </div>
+                            <h3 class="font-semibold text-gray-800 mb-1">Garbage Collection Delay</h3>
+                            <p class="text-gray-600 text-sm">Garbage has not been collected for 3 days in residential area.</p>
+                            <div class="flex items-center space-x-4 mt-2 text-xs text-gray-500">
+                                <span><i class="fas fa-map-marker-alt mr-1"></i>Residential Area, Zone B</span>
+                                <span><i class="fas fa-tag mr-1"></i>Sanitation</span>
+                            </div>
+                        </div>
+                        <button class="text-blue-600 hover:text-blue-700 ml-4">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Complaint Item 3 -->
+                <div class="border border-gray-200 rounded-lg p-4 hover:border-blue-500 transition duration-300">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <span class="bg-blue-100 text-blue-700 text-xs font-medium px-2.5 py-0.5 rounded">Pending</span>
+                                <span class="text-gray-500 text-sm">1 week ago</span>
+                            </div>
+                            <h3 class="font-semibold text-gray-800 mb-1">Road Pothole Issue</h3>
+                            <p class="text-gray-600 text-sm">Large pothole causing traffic problems and vehicle damage.</p>
+                            <div class="flex items-center space-x-4 mt-2 text-xs text-gray-500">
+                                <span><i class="fas fa-map-marker-alt mr-1"></i>Highway Road, Zone C</span>
+                                <span><i class="fas fa-tag mr-1"></i>Infrastructure</span>
+                            </div>
+                        </div>
+                        <button class="text-blue-600 hover:text-blue-700 ml-4">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-12 py-8 border-t">
+        <div class="container mx-auto px-4">
+            <div class="text-center text-gray-600">
+                <p>&copy; 2024 Smart Complaint Portal. All rights reserved.</p>
+                <div class="mt-2 space-x-4">
+                    <a href="#" class="hover:text-blue-600">Privacy Policy</a>
+                    <a href="#" class="hover:text-blue-600">Terms of Service</a>
+                    <a href="#" class="hover:text-blue-600">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Check if user is logged in
+        if (!localStorage.getItem('isLoggedIn')) {
+            window.location.href = 'login.html';
+        }
+
+        // Display user role
+        const userRole = localStorage.getItem('userRole') || 'citizen';
+        document.getElementById('userRole').textContent = userRole.charAt(0).toUpperCase() + userRole.slice(1);
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('userId');
+                localStorage.removeItem('userRole');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Navigation function
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+
+        // Add animation on scroll
+        window.addEventListener('scroll', function() {
+            const cards = document.querySelectorAll('.feature-card');
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (cardTop < windowHeight - 50) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

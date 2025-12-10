@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assigned Tasks - Volunteer Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-pink-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <div class="bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold text-xl p-2 rounded-lg">
+                        <i class="fas fa-shield-alt"></i> SC
+                    </div>
+                    <h1 class="text-xl font-bold text-gray-800">My Assigned Tasks</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="window.location.href='volunteer-dashboard.html'" class="text-gray-600 hover:text-purple-600 transition duration-300">
+                        <i class="fas fa-home mr-1"></i> Back to Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Filter Section -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Filter Tasks</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <select class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    <option value="">All Statuses</option>
+                    <option value="new">New</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+                <select class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    <option value="">All Categories</option>
+                    <option value="sanitation">Sanitation</option>
+                    <option value="infrastructure">Infrastructure</option>
+                    <option value="environment">Environment</option>
+                </select>
+                <select class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    <option value="">Sort By</option>
+                    <option value="date">Date</option>
+                    <option value="priority">Priority</option>
+                    <option value="location">Location</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Tasks List -->
+        <div class="space-y-4">
+            <!-- Task Card 1 -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex-1">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <span class="bg-yellow-100 text-yellow-700 text-xs font-medium px-3 py-1 rounded-full">In Progress</span>
+                            <span class="bg-red-100 text-red-700 text-xs font-medium px-3 py-1 rounded-full">High Priority</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Help Clean Up Park Area</h3>
+                        <p class="text-gray-600 mb-3">Community cleanup drive at Central Park. Bring your own tools and gloves. Expected duration: 3-4 hours.</p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600">
+                            <div><i class="fas fa-map-marker-alt text-purple-600 mr-1"></i> Central Park, Zone A</div>
+                            <div><i class="fas fa-calendar text-purple-600 mr-1"></i> Today, 5:00 PM</div>
+                            <div><i class="fas fa-users text-purple-600 mr-1"></i> 5 volunteers needed</div>
+                            <div><i class="fas fa-tag text-purple-600 mr-1"></i> Environment</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <button onclick="updateStatus('task1', 'completed')" class="flex-1 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition duration-300">
+                        <i class="fas fa-check mr-2"></i>Mark Complete
+                    </button>
+                    <button onclick="addNote('task1')" class="flex-1 bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition duration-300">
+                        <i class="fas fa-sticky-note mr-2"></i>Add Note
+                    </button>
+                    <button onclick="viewDetails('task1')" class="flex-1 bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition duration-300">
+                        <i class="fas fa-eye mr-2"></i>View Details
+                    </button>
+                </div>
+            </div>
+
+            <!-- Task Card 2 -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex-1">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <span class="bg-blue-100 text-blue-700 text-xs font-medium px-3 py-1 rounded-full">Pending</span>
+                            <span class="bg-yellow-100 text-yellow-700 text-xs font-medium px-3 py-1 rounded-full">Medium Priority</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Verify Street Light Repair</h3>
+                        <p class="text-gray-600 mb-3">Check if the street light repair on Main Street has been completed and is working properly.</p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600">
+                            <div><i class="fas fa-map-marker-alt text-purple-600 mr-1"></i> Main Street, Zone B</div>
+                            <div><i class="fas fa-calendar text-purple-600 mr-1"></i> Tomorrow</div>
+                            <div><i class="fas fa-users text-purple-600 mr-1"></i> 1 volunteer needed</div>
+                            <div><i class="fas fa-tag text-purple-600 mr-1"></i> Infrastructure</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <button onclick="updateStatus('task2', 'in-progress')" class="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                        <i class="fas fa-play mr-2"></i>Start Task
+                    </button>
+                    <button onclick="addNote('task2')" class="flex-1 bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition duration-300">
+                        <i class="fas fa-sticky-note mr-2"></i>Add Note
+                    </button>
+                    <button onclick="viewDetails('task2')" class="flex-1 bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition duration-300">
+                        <i class="fas fa-eye mr-2"></i>View Details
+                    </button>
+                </div>
+            </div>
+
+            <!-- Task Card 3 -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex-1">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <span class="bg-purple-100 text-purple-700 text-xs font-medium px-3 py-1 rounded-full">New</span>
+                            <span class="bg-green-100 text-green-700 text-xs font-medium px-3 py-1 rounded-full">Low Priority</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Distribute Awareness Flyers</h3>
+                        <p class="text-gray-600 mb-3">Distribute sanitation awareness flyers in residential areas to promote waste segregation.</p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600">
+                            <div><i class="fas fa-map-marker-alt text-purple-600 mr-1"></i> Residential Area, Zone C</div>
+                            <div><i class="fas fa-calendar text-purple-600 mr-1"></i> This Week</div>
+                            <div><i class="fas fa-users text-purple-600 mr-1"></i> 3 volunteers needed</div>
+                            <div><i class="fas fa-tag text-purple-600 mr-1"></i> Sanitation</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <button onclick="updateStatus('task3', 'in-progress')" class="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                        <i class="fas fa-play mr-2"></i>Start Task
+                    </button>
+                    <button onclick="addNote('task3')" class="flex-1 bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition duration-300">
+                        <i class="fas fa-sticky-note mr-2"></i>Add Note
+                    </button>
+                    <button onclick="viewDetails('task3')" class="flex-1 bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition duration-300">
+                        <i class="fas fa-eye mr-2"></i>View Details
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function updateStatus(taskId, status) {
+            alert(`Task ${taskId} status updated to: ${status}`);
+        }
+
+        function addNote(taskId) {
+            const note = prompt('Enter your note:');
+            if (note) {
+                alert(`Note added to task ${taskId}: ${note}`);
+            }
+        }
+
+        function viewDetails(taskId) {
+            alert(`Viewing details for task ${taskId}`);
+        }
+    </script>
+</body>
+</html>

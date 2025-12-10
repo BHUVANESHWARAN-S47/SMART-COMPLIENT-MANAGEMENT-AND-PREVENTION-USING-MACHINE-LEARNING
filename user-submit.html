@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Complaint - Smart Complaint Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <div class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white font-bold text-xl p-2 rounded-lg">
+                        <i class="fas fa-shield-alt"></i> SC
+                    </div>
+                    <h1 class="text-xl font-bold text-gray-800">Submit Complaint</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="window.location.href='user-module.html'" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition duration-300">
+                        <i class="fas fa-arrow-left mr-2"></i>Back to Home
+                    </button>
+                    <button onclick="logout()" class="text-gray-600 hover:text-red-600 transition duration-300">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">Submit a Complaint</h1>
+                <p class="text-gray-600">Fill out the form below to report an issue. Our AI will help categorize and route your complaint.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-500 to-indigo-600 p-6">
+                    <h2 class="text-2xl font-bold text-white">Complaint Details</h2>
+                    <p class="text-blue-100">Please provide as much detail as possible to help us resolve your issue quickly.</p>
+                </div>
+
+                <form id="complaintForm" class="p-6 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="citizenName" class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-user text-gray-400"></i>
+                                </div>
+                                <input type="text" id="citizenName" name="citizenName" required
+                                    class="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300"
+                                    placeholder="Enter your full name">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="contact" class="block text-sm font-medium text-gray-700 mb-2">Contact Information *</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-phone text-gray-400"></i>
+                                </div>
+                                <input type="text" id="contact" name="contact" required
+                                    class="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300"
+                                    placeholder="Phone number or email">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="location" class="block text-sm font-medium text-gray-700 mb-2">Location *</label>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="md:col-span-3">
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-map-marker-alt text-gray-400"></i>
+                                    </div>
+                                    <input type="text" id="address" name="address" required
+                                        class="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300"
+                                        placeholder="Address or landmark">
+                                </div>
+                            </div>
+                            <div>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-globe text-gray-400"></i>
+                                    </div>
+                                    <input type="text" id="latitude" name="latitude"
+                                        class="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300"
+                                        placeholder="Latitude (optional)">
+                                </div>
+                            </div>
+                            <div>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-globe text-gray-400"></i>
+                                    </div>
+                                    <input type="text" id="longitude" name="longitude"
+                                        class="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300"
+                                        placeholder="Longitude (optional)">
+                                </div>
+                            </div>
+                            <div>
+                                <button type="button" onclick="getCurrentLocation()" class="w-full bg-blue-100 text-blue-700 py-3 px-4 rounded-lg hover:bg-blue-200 transition duration-300">
+                                    <i class="fas fa-location-arrow mr-1"></i>Use Current Location
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="category" class="block text-sm font-medium text-gray-700 mb-2">Category *</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-tags text-gray-400"></i>
+                            </div>
+                            <select id="category" name="category" required
+                                class="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300 appearance-none bg-white">
+                                <option value="">Select a category</option>
+                                <option value="sanitation">Sanitation</option>
+                                <option value="traffic">Traffic</option>
+                                <option value="infrastructure">Infrastructure</option>
+                                <option value="public_safety">Public Safety</option>
+                                <option value="utilities">Utilities</option>
+                                <option value="environment">Environment</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+                                <i class="fas fa-chevron-down text-gray-400"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="title" class="block text-sm font-medium text-gray-700 mb-2">Complaint Title *</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-heading text-gray-400"></i>
+                            </div>
+                            <input type="text" id="title" name="title" required
+                                class="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300"
+                                placeholder="Brief title for your complaint">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="description" class="block text-sm font-medium text-gray-700 mb-2">Complaint Description *</label>
+                        <div class="relative">
+                            <div class="absolute top-3 left-3">
+                                <i class="fas fa-align-left text-gray-400"></i>
+                            </div>
+                            <textarea id="description" name="description" rows="5" required
+                                class="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300"
+                                placeholder="Describe your complaint in detail..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="font-bold text-blue-800">AI-Powered Assistance</h3>
+                            <span class="px-2 py-1 text-xs bg-blue-200 text-blue-800 rounded-full">Powered by ML</span>
+                        </div>
+                        <div id="predictionResult" class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-700">Predicted Category:</span>
+                                <span id="predictedCategory" class="font-medium text-blue-700">-</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-700">Confidence:</span>
+                                <span id="confidenceScore" class="font-medium text-blue-700">-</span>
+                            </div>
+                            <div class="pt-2">
+                                <div class="flex items-center text-sm text-blue-700">
+                                    <i class="fas fa-lightbulb mr-2"></i>
+                                    <span>As you type, our AI analyzes your complaint to suggest the best category.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Upload Evidence (Optional)</label>
+                        <div class="flex items-center justify-center w-full">
+                            <label for="attachments" class="flex flex-col items-center justify-center w-full h-32 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100">
+                                <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                                    <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>
+                                    <p class="mb-2 text-sm text-gray-500"><span class="font-semibold">Click to upload</span> or drag and drop</p>
+                                    <p class="text-xs text-gray-500">PNG, JPG, PDF up to 10MB</p>
+                                </div>
+                                <input id="attachments" name="attachments" type="file" class="hidden" multiple accept="image/*,.pdf" />
+                            </label>
+                        </div>
+                        <div id="fileList" class="mt-2 text-sm text-gray-600"></div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <input type="checkbox" id="terms" required class="form-checkbox text-blue-600 mt-1">
+                        <label for="terms" class="ml-2 text-sm text-gray-600">
+                            I confirm that the information provided is accurate and I agree to the terms and conditions.
+                        </label>
+                    </div>
+
+                    <div class="flex justify-end space-x-4 pt-4">
+                        <button type="button" onclick="window.location.href='user-module.html'"
+                            class="bg-gray-200 text-gray-700 py-3 px-8 rounded-lg hover:bg-gray-300 transition duration-300">
+                            <i class="fas fa-times mr-2"></i>Cancel
+                        </button>
+                        <button type="submit"
+                            class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-3 px-8 rounded-lg hover:from-blue-600 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-300 shadow-lg transform hover:scale-[1.02]">
+                            <i class="fas fa-paper-plane mr-2"></i>Submit Complaint
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-12 py-8 border-t">
+        <div class="container mx-auto px-4">
+            <div class="text-center text-gray-600">
+                <p>&copy; 2024 Smart Complaint Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Check if user is logged in
+        if (!localStorage.getItem('isLoggedIn')) {
+            window.location.href = 'login.html';
+        }
+
+        // Check if user role is 'user'
+        const userRole = localStorage.getItem('userRole');
+        if (userRole !== 'user') {
+            window.location.href = 'dashboard.html';
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('userId');
+                localStorage.removeItem('userRole');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Get current location
+        function getCurrentLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    document.getElementById('latitude').value = position.coords.latitude.toFixed(6);
+                    document.getElementById('longitude').value = position.coords.longitude.toFixed(6);
+                    alert('Location captured successfully!');
+                }, function(error) {
+                    alert('Unable to get location. Please enter manually.');
+                });
+            } else {
+                alert('Geolocation is not supported by your browser.');
+            }
+        }
+
+        // File upload handler
+        document.getElementById('attachments').addEventListener('change', function() {
+            const fileList = document.getElementById('fileList');
+            const files = this.files;
+            
+            if (files.length > 0) {
+                let fileNames = Array.from(files).map(file => file.name).join(', ');
+                fileList.textContent = `Selected files: ${fileNames}`;
+            } else {
+                fileList.textContent = '';
+            }
+        });
+
+        // Simulate ML prediction
+        document.getElementById('description').addEventListener('input', function() {
+            const description = this.value;
+            if (description.length > 10) {
+                // Simulate ML prediction with random values
+                const categories = ['Sanitation', 'Traffic', 'Infrastructure', 'Public Safety', 'Utilities', 'Environment'];
+                const predictedCategory = categories[Math.floor(Math.random() * categories.length)];
+                const confidenceScore = (Math.random() * 0.39 + 0.60).toFixed(2); // Between 0.60 and 0.99
+                
+                document.getElementById('predictedCategory').textContent = predictedCategory;
+                document.getElementById('confidenceScore').textContent = (confidenceScore * 100) + '%';
+            } else {
+                document.getElementById('predictedCategory').textContent = '-';
+                document.getElementById('confidenceScore').textContent = '-';
+            }
+        });
+
+        // Form submission with real backend API
+        document.getElementById('complaintForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Show loading state
+            const submitBtn = document.querySelector('button[type="submit"]');
+            const originalContent = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Submitting...';
+            submitBtn.disabled = true;
+            
+            try {
+                // Get user authentication
+                const userId = localStorage.getItem('userId');
+                const token = localStorage.getItem('token');
+                
+                if (!userId || !token) {
+                    alert('Please login first');
+                    window.location.href = 'login.html';
+                    return;
+                }
+                
+                // Prepare complaint data
+                const complaintData = {
+                    title: document.getElementById('title').value,
+                    description: document.getElementById('description').value,
+                    category: document.getElementById('category').value,
+                    location: {
+                        lat: document.getElementById('latitude').value || '0',
+                        lon: document.getElementById('longitude').value || '0',
+                        address: document.getElementById('address').value
+                    },
+                    attachments: [],
+                    language_tag: 'en'
+                };
+                
+                // Send to backend
+                const response = await fetch('http://localhost:8000/api/complaints', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-User-Id': userId
+                    },
+                    body: JSON.stringify(complaintData)
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Failed to submit complaint');
+                }
+                
+                const result = await response.json();
+                
+                // Show success message with complaint details
+                alert(`✅ Complaint submitted successfully!\n\n` +
+                      `Complaint ID: ${result.complaint_id}\n` +
+                      `Category: ${result.predicted_class}\n` +
+                      `ML Confidence: ${(result.ml_confidence_score * 100).toFixed(1)}%\n` +
+                      `Spam Score: ${(result.spam_score * 100).toFixed(1)}%\n\n` +
+                      `You will receive updates via SMS/Email.\n` +
+                      `Track your complaint from the "View Status" section.`);
+                
+                // Reset form
+                this.reset();
+                document.getElementById('predictedCategory').textContent = '-';
+                document.getElementById('confidenceScore').textContent = '-';
+                document.getElementById('fileList').textContent = '';
+                
+                // Redirect to status page after 2 seconds
+                setTimeout(() => {
+                    window.location.href = 'view-status.html';
+                }, 2000);
+                
+            } catch (error) {
+                console.error('Submission error:', error);
+                alert('Failed to submit complaint: ' + error.message);
+                submitBtn.innerHTML = originalContent;
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

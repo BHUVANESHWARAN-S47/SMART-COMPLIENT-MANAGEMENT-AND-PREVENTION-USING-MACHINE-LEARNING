@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Status - Smart Complaint Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <div class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white font-bold text-xl p-2 rounded-lg">
+                        <i class="fas fa-shield-alt"></i> SC
+                    </div>
+                    <h1 class="text-xl font-bold text-gray-800">View Complaint Status</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="window.location.href='user-module.html'" class="text-gray-600 hover:text-blue-600 transition duration-300">
+                        <i class="fas fa-home mr-1"></i> Back to Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Search and Filter Section -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Search & Filter</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <input type="text" id="searchInput" placeholder="Search by complaint ID or title..." 
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <select id="statusFilter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="resolved">Resolved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+                <div>
+                    <select id="categoryFilter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">All Categories</option>
+                        <option value="sanitation">Sanitation</option>
+                        <option value="infrastructure">Infrastructure</option>
+                        <option value="traffic">Traffic</option>
+                        <option value="safety">Public Safety</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Complaints List -->
+        <div id="complaintsList" class="space-y-4">
+            <!-- This will be populated by JavaScript -->
+        </div>
+    </main>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:8000';
+        let complaints = [];
+
+        // Load complaints from backend
+        async function loadComplaints() {
+            try {
+                const userId = localStorage.getItem('userId');
+                if (!userId) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                const response = await fetch(`${API_BASE_URL}/api/complaints`, {
+                    method: 'GET',
+                    headers: {
+                        'X-User-Id': userId
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to fetch complaints');
+                }
+
+                const data = await response.json();
+                complaints = (data.complaints || []).map(c => ({
+                    id: c.complaint_id,
+                    title: c.title,
+                    description: c.description,
+                    status: c.status || 'pending',
+                    category: c.category,
+                    location: c.location?.address || 'Unknown',
+                    date: new Date(c.created_at).toLocaleDateString(),
+                    progress: c.status === 'Resolved' ? 100 : (c.status === 'In Progress' ? 60 : 20),
+                    spam_score: c.spam_score,
+                    predicted_class: c.predicted_class,
+                    ml_confidence: c.ml_confidence_score
+                }));
+
+                filterComplaints();
+            } catch (error) {
+                console.error('Error loading complaints:', error);
+                alert('Failed to load complaints: ' + error.message);
+            }
+        }
+
+        function getStatusBadge(status) {
+            const badges = {
+                'Pending': 'bg-blue-100 text-blue-700',
+                'pending': 'bg-blue-100 text-blue-700',
+                'In Progress': 'bg-yellow-100 text-yellow-700',
+                'in-progress': 'bg-yellow-100 text-yellow-700',
+                'Resolved': 'bg-green-100 text-green-700',
+                'resolved': 'bg-green-100 text-green-700',
+                'Rejected': 'bg-red-100 text-red-700',
+                'rejected': 'bg-red-100 text-red-700'
+            };
+            return badges[status] || badges.pending;
+        }
+
+        function renderComplaints(filteredComplaints) {
+            const container = document.getElementById('complaintsList');
+            
+            if (filteredComplaints.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-xl shadow-lg p-12 text-center">
+                        <i class="fas fa-inbox text-gray-300 text-6xl mb-4"></i>
+                        <h3 class="text-xl font-bold text-gray-600 mb-2">No complaints found</h3>
+                        <p class="text-gray-500">Submit a new complaint to get started!</p>
+                        <button onclick="window.location.href='user-submit.html'" 
+                            class="mt-4 bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">
+                            Submit Complaint
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '';
+
+            filteredComplaints.forEach(complaint => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition duration-300';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <span class="text-sm font-mono text-gray-500">${complaint.id.substring(0, 13)}...</span>
+                                <span class="${getStatusBadge(complaint.status)} text-xs font-medium px-2.5 py-0.5 rounded">
+                                    ${complaint.status.toUpperCase()}
+                                </span>
+                                <span class="text-sm text-gray-500">${complaint.date}</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">${complaint.title}</h3>
+                            <p class="text-gray-600 mb-3">${complaint.description}</p>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500 mb-2">
+                                <span><i class="fas fa-map-marker-alt mr-1"></i>${complaint.location}</span>
+                                <span><i class="fas fa-tag mr-1"></i>${complaint.category}</span>
+                            </div>
+                            <div class="flex items-center space-x-4 text-xs text-gray-400">
+                                <span title="ML Predicted Category">🤖 ${complaint.predicted_class}</span>
+                                <span title="ML Confidence">📊 ${(complaint.ml_confidence * 100).toFixed(1)}%</span>
+                                <span title="Spam Score">🛡️ ${(complaint.spam_score * 100).toFixed(1)}%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-sm font-medium text-gray-700">Progress</span>
+                            <span class="text-sm font-medium text-gray-700">${complaint.progress}%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-blue-600 h-2.5 rounded-full" style="width: ${complaint.progress}%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex items-center space-x-3">
+                        <button onclick="viewDetails('${complaint.id}')" 
+                            class="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                            <i class="fas fa-eye mr-2"></i>View Details
+                        </button>
+                        <button onclick="trackComplaint('${complaint.id}')" 
+                            class="flex-1 bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition duration-300">
+                            <i class="fas fa-map-marked-alt mr-2"></i>Track
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterComplaints() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+            const categoryFilter = document.getElementById('categoryFilter').value;
+
+            const filtered = complaints.filter(complaint => {
+                const matchesSearch = complaint.title.toLowerCase().includes(searchTerm) || 
+                                    complaint.id.toLowerCase().includes(searchTerm);
+                const matchesStatus = !statusFilter || complaint.status.toLowerCase() === statusFilter;
+                const matchesCategory = !categoryFilter || complaint.category === categoryFilter;
+                return matchesSearch && matchesStatus && matchesCategory;
+            });
+
+            renderComplaints(filtered);
+        }
+
+        function viewDetails(id) {
+            const complaint = complaints.find(c => c.id === id);
+            if (complaint) {
+                alert(`Complaint Details:\n\n` +
+                      `ID: ${complaint.id}\n` +
+                      `Title: ${complaint.title}\n` +
+                      `Description: ${complaint.description}\n` +
+                      `Category: ${complaint.category}\n` +
+                      `Status: ${complaint.status}\n` +
+                      `ML Predicted: ${complaint.predicted_class}\n` +
+                      `Confidence: ${(complaint.ml_confidence * 100).toFixed(1)}%\n` +
+                      `Spam Score: ${(complaint.spam_score * 100).toFixed(1)}%`);
+            }
+        }
+
+        function trackComplaint(id) {
+            alert('Tracking feature coming soon for complaint: ' + id.substring(0, 13) + '...');
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', filterComplaints);
+        document.getElementById('statusFilter').addEventListener('change', filterComplaints);
+        document.getElementById('categoryFilter').addEventListener('change', filterComplaints);
+
+        // Load complaints on page load
+        loadComplaints();
+    </script>
+</body>
+</html>
